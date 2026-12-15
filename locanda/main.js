@@ -13,7 +13,7 @@ const T = {
     guestsTitle: 'Twenty-four guests, none of them normal', guestsText: 'Everyone you meet goes in the album and makes you earn more, for ever. Light the candle: touch a shadow to find out who it is.',
     tripTitle: 'Then the tortoise wakes up', tripText: 'And the tavern leaves with it. You start again in a new land, but with Moons in your pocket: each one makes everything earn 10% more, for ever.',
     shotsTitle: 'The real thing', endTitle: 'The bar is yours', endText: 'Start in the browser. With an email you find the same tavern on your other devices.',
-    other: 'The other Gobblins game', contact: 'Contact',
+    other: 'The other Gobblins game', contact: 'Help and contact',
   },
 };
 const MORE = {
