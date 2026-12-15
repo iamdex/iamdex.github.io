@@ -5,7 +5,7 @@ const T = {
   it: {},
   en: {
     skip: 'Skip to content', brand: 'The Tavern', navRoom: 'The tavern', navNight: 'At night', navGuests: 'The guests', navTrip: 'The journey', play: 'Play',
-    title: 'The Gobblins’ Tavern', lead: 'A haunted inn on the shell of a giant tortoise. Six little jelly monsters behind the bar. And guests you had better not keep waiting.',
+    title: 'The Gobblins’ Tavern', lead: 'A haunted inn on the shell of a giant tortoise, with six little jelly monsters behind the bar.',
     playNow: 'Play now', playNote: 'In your browser, no sign-up',
     roomTitle: 'Come in, we are open', roomText: 'This is the tavern, and it works: touch the Gobblins to serve the guests, nudge the furniture to see who answers. Make enough of a racket and the party starts.',
     landAsk: 'Choose where to stop:',
@@ -98,16 +98,29 @@ const bg = el('img', { className: 'bg', alt: '', src: 'assets/room-0.webp' });
 floor.append(bg);
 const props = DATA.stations.map((s, i) => {
   const b = place(el('button', { className: 'prop', type: 'button', tabIndex: -1 }, el('img', { alt: '', draggable: false })), s);
-  b.onclick = () => replay(b, 'lean');
   floor.append(b);
   return b;
 });
 DATA.gobblins.forEach((g, i) => {
   const b = place(el('button', { className: 'gob', type: 'button' }, el('img', { alt: '', src: `assets/gobblin-${i}-2.webp`, draggable: false })), g);
   b.style.setProperty('--d', `${-i * 0.37}s`);
-  b.addEventListener('pointerdown', () => serve(b));
-  b.onkeydown = (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); serve(b); } };
   floor.append(b);
+});
+// The pictures of the furniture have wide see-through edges that lie over the Gobblins: the touch goes to the nearest
+// Gobblin under the finger, and to the furniture only when there is none. Clicks, so that scrolling serves nobody.
+const gobs = [...floor.querySelectorAll('.gob')];
+floor.addEventListener('click', (e) => {
+  const button = e.target.closest('button');
+  // From the keyboard there is no finger.
+  if (e.detail === 0) return button?.classList.contains('gob') && serve(button);
+  const r = floor.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  const near = gobs
+    .map((g) => ({ g, dx: Math.abs(x - g.offsetLeft - g.offsetWidth / 2) / (g.offsetWidth / 2 + 4), dy: Math.abs(y - g.offsetTop - g.offsetHeight * 0.55) / (g.offsetHeight / 2 + 4) }))
+    .filter(({ dx, dy }) => dx < 1 && dy < 1)
+    .sort((a, b) => Math.hypot(a.dx, a.dy) - Math.hypot(b.dx, b.dy))[0];
+  if (near) serve(near.g);
+  else if (button) replay(button, 'lean');
 });
 function go(to) {
   land = to;
@@ -181,14 +194,22 @@ for (const [i, g] of [0, 1, 2, 3, 4].entries()) {
   img.style.setProperty('--d', `${-i * 0.13}s`);
   $('#crew').append(img);
 }
-const layers = [...document.querySelectorAll('[data-pace]')];
+const layers = [...document.querySelectorAll('[data-pace]')].map((node) => ({ node, pace: Number(node.dataset.pace), round: 1 }));
+function measure() {
+  for (const l of layers) {
+    l.round = l.node.clientHeight * Number(l.node.dataset.ratio);
+    l.node.style.width = `calc(100% + ${Math.ceil(l.round)}px)`;
+  }
+}
+measure();
+addEventListener('resize', measure);
 let road = 0, walking = false, lastT = 0;
 function walk(t) {
   if (!walking) return;
   const dt = Math.min(50, t - lastT);
   lastT = t;
   road += (dt / 1000) * ($('.walker').clientWidth || 300) * 0.15;
- for (const l of layers) l.style.setProperty('--x', (-road * l.dataset.pace).toFixed(1));
+ for (const l of layers) l.node.style.transform = `translate3d(${-((road * l.pace) % l.round)}px, 0, 0)`;
   requestAnimationFrame(walk);
 }
 new IntersectionObserver(([e]) => {
