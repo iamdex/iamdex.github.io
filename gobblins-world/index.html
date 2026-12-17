@@ -189,6 +189,22 @@
       #hud .setting.volume input[type=range]::-moz-range-track { height: 10px; border-radius: 6px; background: #1a1428; box-shadow: inset 0 2px 3px rgba(0,0,0,.6), 0 0 0 2px #3f3659; }
       #hud .setting.volume input[type=range]::-moz-range-progress { height: 10px; border-radius: 6px; background: var(--gold); }
       #hud .setting.volume input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff4c4, #ffc75a 55%, #c77f1c); border: 2px solid #3c1f06; }
+      /* Something being made (spell, object, evolution): a lit banner with a filling bar on top of the panel, same height when idle. */
+      #hud .work { display: flex; gap: 12px; align-items: center; padding: 10px 12px; margin: 2px 0 10px; border-radius: 14px; background: linear-gradient(180deg, #2c2148, #1b1430); border: 2px solid var(--rune); box-shadow: 0 0 18px rgba(195,155,255,.35), inset 0 1px 0 rgba(255,255,255,.08); }
+      #hud .work > div { flex: 1; min-width: 0; }
+      #hud .work b { color: #fff4e0; }
+      #hud .work small b { display: inline; }
+      #hud .work small { display: block; color: #d9ccf5; font-size: 12.5px; line-height: 1.3; }
+      #hud .work small b { color: #ffcf7a; }
+      #hud .work-pic { width: 52px; height: 52px; flex: none; object-fit: contain; animation: brew 1.6s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(195,155,255,.8)); }
+      #hud .work .prog { height: 12px; margin: 6px 0 4px; border-radius: 7px; background: #120e1a; box-shadow: inset 0 2px 3px rgba(0,0,0,.7), 0 0 0 1px #3f3659; overflow: hidden; }
+      #hud .work .prog i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, #8f6bff, #c39bff 70%, #f0e2ff); transition: width .3s linear; box-shadow: 0 0 10px rgba(195,155,255,.8); }
+      #hud .work.idle { border-color: #3f3659; box-shadow: none; background: #1b1528; }
+      #hud .work.idle b { color: #c9bfe3; font-weight: 600; }
+      #hud .work.idle .work-pic { animation: none; border-radius: 50%; background: radial-gradient(circle, #2b2440, #120e1b); filter: none; }
+      @keyframes brew { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.06); } }
+      #hud .busy-note { margin-top: 6px; padding: 7px 10px; border-radius: 10px; background: rgba(195,155,255,.14); border: 1px solid rgba(195,155,255,.5); color: #efe6ff; font: 700 13.5px/1.3 var(--font); }
+      #hud .busy-note.busy-note b { display: inline; color: #ffcf7a; font-size: inherit; margin: 0; }
       #hud .army-label { margin: 8px 2px 4px; font: 600 13px var(--font); color: var(--soft); }
       #hud .army-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
       #hud .army-chip { display: flex; align-items: center; gap: 4px; padding: 3px 9px 3px 4px; border-radius: 999px; background: radial-gradient(ellipse at 50% 30%, #2b2440, #160f24); border: 2px solid #120e1a; box-shadow: 0 0 0 1px rgba(195,155,255,.22), inset 0 0 8px rgba(195,155,255,.25); font-style: normal; }
@@ -280,7 +296,7 @@
       #hud a { color: var(--gold); font-weight: 700; }
       #hud .title-menu .version { font-size: 12px; color: #cfc3ee; opacity: 1; }
 </style>
-  <script type="module" crossorigin src="./index-ez9av595.js"></script></head>
+  <script type="module" crossorigin src="./index-rw2kh2kq.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
