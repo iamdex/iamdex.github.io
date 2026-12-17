@@ -54,6 +54,7 @@
       #hud .actions { position: absolute; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 10px); display: flex; gap: 8px; justify-content: space-between; pointer-events: auto; }
       #hud .btn { position: relative; pointer-events: auto; border: 0; background: var(--card); box-shadow: inset 0 -4px 0 #261c47, inset 0 2px 0 #5d4a96; color: var(--text); border-radius: 14px; padding: 10px 14px 12px; font: 700 16px var(--font); display: flex; flex-direction: column; align-items: center; gap: 2px; text-shadow: 0 2px 0 var(--ink); }
       #hud .btn:active:not(:disabled) { transform: scale(.95); }
+      #hud .btn.go.off { filter: grayscale(.85) brightness(.7); }
       #hud .btn small { font: 600 12px var(--font); color: var(--soft); text-shadow: none; }
       #hud .btn.big { padding: 14px 20px 16px; font-size: 19px; flex: 1; white-space: nowrap; flex-direction: row; justify-content: center; gap: 8px; }
       #hud .btn.go { background: var(--gold); color: var(--ink); text-shadow: none; box-shadow: inset 0 -5px 0 #d9951a, inset 0 2px 0 #fff0a8; }
@@ -120,7 +121,7 @@
       .hand { position: fixed; z-index: 50; width: 40px; height: 80px; pointer-events: none; display: none; background: center/contain no-repeat; filter: drop-shadow(0 3px 2px rgba(0,0,0,.6)); animation: poke .9s ease-in-out infinite; }
       @keyframes poke { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
     </style>
-  <script type="module" crossorigin src="./index-xam5zajf.js"></script></head>
+  <script type="module" crossorigin src="./index-x3e07n5j.js"></script></head>
   <body>
     <div id="game"></div>
     <div id="hud"></div>
