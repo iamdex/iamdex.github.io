@@ -87,6 +87,16 @@
       #hud .card .info b { font-size: 16px; display: block; color: var(--text); }
       #hud .card.locked { opacity: .6; }
       #hud .card > img, #hud .card .pic { height: 52px; width: 52px; object-fit: contain; flex: 0 0 52px; }
+      #hud .card.troop { align-items: flex-start; }
+      #hud .card .info small { display: block; margin-top: 4px; font: 600 12.5px/1.35 var(--font); color: var(--soft); }
+      #hud .card .info small b { display: inline; font-size: 13px; color: var(--gold); }
+      #hud .train-row { display: flex; gap: 6px; margin-top: 8px; }
+      #hud .card .train-row .btn { flex: 1 1 0; width: auto; padding: 7px 4px 9px; font-size: 15px; }
+      #hud .card .train-row .btn.go { flex: 1.6 1 0; }
+      #hud .army-bar { display: flex; height: 12px; margin: 2px 2px 6px; border-radius: 6px; overflow: hidden; background: rgba(8,3,18,.55); box-shadow: inset 0 2px 0 rgba(0,0,0,.4); }
+      #hud .army-bar i { display: block; height: 100%; transition: width .3s; }
+      #hud .army-bar .ready { background: var(--green); }
+      #hud .army-bar .coming { background: repeating-linear-gradient(45deg, var(--gold) 0 6px, #d9951a 6px 12px); }
       #hud .queue { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
       #hud .queue img { height: 28px; }
       #hud .soon { opacity: .55; }
@@ -110,7 +120,7 @@
       .hand { position: fixed; z-index: 50; width: 40px; height: 80px; pointer-events: none; display: none; background: center/contain no-repeat; filter: drop-shadow(0 3px 2px rgba(0,0,0,.6)); animation: poke .9s ease-in-out infinite; }
       @keyframes poke { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
     </style>
-  <script type="module" crossorigin src="./index-jmm8qeq3.js"></script></head>
+  <script type="module" crossorigin src="./index-xam5zajf.js"></script></head>
   <body>
     <div id="game"></div>
     <div id="hud"></div>
