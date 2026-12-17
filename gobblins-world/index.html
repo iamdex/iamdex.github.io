@@ -179,6 +179,16 @@
       #hud .queue-slots img { height: 80%; max-width: 90%; object-fit: contain; filter: grayscale(.5) brightness(.75) drop-shadow(0 0 3px rgba(255,170,70,.7)); }
       #hud .queue-slots i.busy img { filter: drop-shadow(0 0 4px rgba(255,170,70,.9)); }
       #hud .queue-slots i small { position: absolute; bottom: 0; left: 0; right: 0; font: 700 9.5px/12px var(--font); color: #ffcf8a; background: rgba(10,6,18,.75); text-align: center; }
+      /* Volume sliders in Impostazioni: a gold fill on a sunken track, a big thumb for the thumb. */
+      #hud .setting.volume { flex-direction: column; align-items: stretch; gap: 6px; }
+      #hud .setting.volume > div { position: relative; padding-right: 64px; }
+      #hud .setting.volume .vol { position: absolute; right: 0; top: 0; font: 700 15px var(--font); color: var(--gold); }
+      #hud .setting.volume input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: transparent; pointer-events: auto; margin: 0; touch-action: none; }
+      #hud .setting.volume input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--gold) var(--fill, 50%), #1a1428 var(--fill, 50%)); box-shadow: inset 0 2px 3px rgba(0,0,0,.6), 0 0 0 2px #3f3659; }
+      #hud .setting.volume input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -9px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff4c4, #ffc75a 55%, #c77f1c); border: 2px solid #3c1f06; box-shadow: 0 2px 0 rgba(0,0,0,.4); }
+      #hud .setting.volume input[type=range]::-moz-range-track { height: 10px; border-radius: 6px; background: #1a1428; box-shadow: inset 0 2px 3px rgba(0,0,0,.6), 0 0 0 2px #3f3659; }
+      #hud .setting.volume input[type=range]::-moz-range-progress { height: 10px; border-radius: 6px; background: var(--gold); }
+      #hud .setting.volume input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff4c4, #ffc75a 55%, #c77f1c); border: 2px solid #3c1f06; }
       #hud .army-label { margin: 8px 2px 4px; font: 600 13px var(--font); color: var(--soft); }
       #hud .army-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
       #hud .army-chip { display: flex; align-items: center; gap: 4px; padding: 3px 9px 3px 4px; border-radius: 999px; background: radial-gradient(ellipse at 50% 30%, #2b2440, #160f24); border: 2px solid #120e1a; box-shadow: 0 0 0 1px rgba(195,155,255,.22), inset 0 0 8px rgba(195,155,255,.25); font-style: normal; }
@@ -270,7 +280,7 @@
       #hud a { color: var(--gold); font-weight: 700; }
       #hud .title-menu .version { font-size: 12px; color: #cfc3ee; opacity: 1; }
 </style>
-  <script type="module" crossorigin src="./index-y9cfepkp.js"></script></head>
+  <script type="module" crossorigin src="./index-ez9av595.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
