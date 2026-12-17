@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a17" />
     <meta name="robots" content="noindex" />
-    <title>Gobblins World · prototipo</title>
+    <title>Gobblins World</title>
     <style>
       /* Base look from the idle (Fredoka, painted icons); the stone layer at the bottom of this sheet is the current skin. */
       :root { --night: #17132a; --panel: #241b3d; --card: #33275a; --edge: #4c3b80; --text: #fff4e0; --soft: #b9a9e0; --gold: #ffd23f; --green: #7ed957; --ink: #1b1030; --inset: rgba(22,13,40,.74); --font: Fredoka, system-ui, sans-serif; }
@@ -198,9 +198,38 @@
       #hud .card .info .recipe span.short { color: #ff7a66; }
       #hud .card .info .recipe span.short img { filter: grayscale(.6) brightness(.7); }
       #hud .sheet p small { display: block; margin-top: 2px; font-size: 12.5px; color: #9d92ba; }
+
+      /* App shell: splash, title menu, settings (see src/ui/shell.ts). */
+      #splash { position: fixed; inset: 0; z-index: 50; background: #140f1f; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; transition: opacity .6s; }
+      #splash > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #splash.out { opacity: 0; pointer-events: none; }
+      #splash .load { position: relative; width: min(62%, 280px); height: 12px; margin-bottom: calc(env(safe-area-inset-bottom) + 64px); border-radius: 99px; background: rgba(13,8,24,.75); box-shadow: 0 0 0 2px #120e1a, 0 0 0 3px rgba(195,155,255,.35), 0 4px 14px rgba(0,0,0,.6); overflow: hidden; }
+      #splash .fill { width: 8%; height: 100%; border-radius: 99px; background: linear-gradient(#b38cff, #7b4fd6); box-shadow: 0 0 10px rgba(195,155,255,.8); transition: width .3s; }
+      #hud .title-menu { position: absolute; inset: 0; z-index: 5; pointer-events: auto; background: #140f1f var(--keyart) center/cover; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 24px calc(env(safe-area-inset-bottom) + 28px); box-sizing: border-box; transition: opacity .35s; }
+      #hud .title-menu::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(13,9,24,.55) 70%, rgba(13,9,24,.85)); pointer-events: none; }
+      #hud .title-menu.out { opacity: 0; }
+      #hud .sheet-back { z-index: 6; }
+      #hud .title-menu > * { position: relative; }
+      #hud .title-menu .logo { display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; line-height: .9; text-align: center; }
+      #hud .title-menu .logo span { font: 700 64px var(--font); color: #ffd98a; letter-spacing: 1px; -webkit-text-stroke: 3px #2a1640; paint-order: stroke fill; text-shadow: 0 5px 0 #1b0e2c, 0 0 26px rgba(255,190,90,.45); }
+      #hud .title-menu .logo span + span { font-size: 46px; color: #d9c2ff; text-shadow: 0 4px 0 #1b0e2c, 0 0 24px rgba(195,155,255,.6); }
+      #hud .title-menu .logo small { margin-top: 10px; font: 600 15px var(--font); color: var(--soft); text-shadow: 0 1px 0 var(--ink); letter-spacing: 2px; text-transform: uppercase; }
+      #hud .title-menu .menu-buttons { width: min(100%, 340px); display: flex; flex-direction: column; gap: 10px; }
+      #hud .title-menu .play { font-size: 24px; padding: 12px; }
+      #hud .title-menu .menu-row { display: flex; gap: 10px; }
+      #hud .title-menu .menu-row .btn { flex: 1; font-size: 15px; padding: 9px 4px 11px; }
+      #hud .title-menu .version { margin-top: 12px; font: 600 11px var(--font); color: var(--soft); opacity: .6; }
+      #hud .btn.menu-btn { position: absolute; top: calc(env(safe-area-inset-top) + 82px); right: 8px; padding: 4px 6px 6px; border-radius: 10px; }
+      #hud .btn.menu-btn img { height: 30px; display: block; filter: brightness(1.9) contrast(1.1) drop-shadow(0 0 4px rgba(195,155,255,.55)); }
+      #hud .setting { display: flex; align-items: center; gap: 10px; margin: 8px 2px; }
+      #hud .setting > div { flex: 1; font: 600 15px/1.35 var(--font); color: var(--text); }
+      #hud .setting small, #hud .sheet p small { display: block; color: var(--soft); font-size: 13px; }
+      #hud .btn.toggle { width: 74px; flex: 0 0 auto; }
+      #hud .btn.reset.danger { background: linear-gradient(#a8323a, #6e1820); }
     </style>
-  <script type="module" crossorigin src="./index-abhj379c.js"></script></head>
+  <script type="module" crossorigin src="./index-wp39kvbz.js"></script></head>
   <body>
+    <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
     <div id="hud"></div>
     
