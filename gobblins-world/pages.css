@@ -1,0 +1,19 @@
+@font-face { font-family: Fredoka; src: url(fredoka-600.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: Fredoka; src: url(fredoka-700.ttf); font-weight: 700; font-display: swap; }
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(120% 60% at 50% 0%, #2b1d4a 0%, #140f1f 60%) fixed; color: #ece4ff; font: 600 17px/1.55 Fredoka, system-ui, sans-serif; }
+nav { position: sticky; top: 0; display: flex; align-items: center; gap: 14px; padding: 12px max(18px, env(safe-area-inset-left)); background: rgba(20, 15, 31, .88); backdrop-filter: blur(8px); border-bottom: 1px solid #3a2a5c; }
+nav .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: #f3e9ff; text-decoration: none; font-weight: 700; font-size: 19px; }
+nav .brand img { border-radius: 10px; }
+nav a.lang { color: #b7a6dc; text-decoration: none; font-weight: 700; padding: 4px 8px; border-radius: 8px; }
+nav a.lang:hover { background: #2b1d4a; }
+main { max-width: 720px; margin: 0 auto; padding: 18px 20px 60px; }
+section { padding-top: 12px; }
+section + section { margin-top: 36px; border-top: 1px solid #3a2a5c; }
+h1 { font-weight: 700; font-size: 34px; margin: 14px 0 6px; color: #c9f27a; letter-spacing: .5px; }
+.date { color: #9a8bbd; margin-top: 0; }
+ul { padding-left: 1.1em; }
+li { margin: 10px 0; }
+strong { color: #fff; }
+a { color: #c9f27a; }
