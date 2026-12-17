@@ -7,69 +7,94 @@
     <meta name="robots" content="noindex" />
     <title>Gobblins World · prototipo</title>
     <style>
-      html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0a17; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; font-family: system-ui, sans-serif; }
+      /* Look taken from the idle (src/ui/theme.ts): plank wood, Fredoka, hard raised buttons, painted icons. */
+      :root { --night: #17132a; --panel: #241b3d; --card: #33275a; --edge: #4c3b80; --text: #fff4e0; --soft: #b9a9e0; --gold: #ffd23f; --green: #7ed957; --ink: #1b1030; --inset: rgba(22,13,40,.74); --font: Fredoka, system-ui, sans-serif; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0a17; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; font-family: var(--font); }
       #game { position: fixed; inset: 0; }
-      #hud { position: fixed; inset: 0; pointer-events: none; color: #f3e9ff; }
+      #hud { position: fixed; inset: 0; pointer-events: none; color: var(--text); font-family: var(--font); }
+      #hud .ic { vertical-align: -0.28em; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(8,3,18,.5)); }
+      #hud .ic.off { filter: grayscale(1) brightness(.35); }
       #hud .stats { position: absolute; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 8px; font: 600 12px/1.4 ui-monospace, monospace; background: rgba(13,10,23,.7); padding: 6px 10px; border-radius: 10px; width: fit-content; }
+
+      /* bottom bar of the battle */
       #hud .bar { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 8px); display: flex; gap: 6px; padding: 0 8px; overflow-x: auto; pointer-events: auto; }
-      #hud button { flex: 0 0 auto; width: 64px; height: 72px; border-radius: 14px; border: 2px solid #3b2a55; background: #1c1430; color: #e8dcff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: 600 10px system-ui, sans-serif; padding: 2px; }
-      #hud button img { height: 40px; }
-      #hud button b { font-size: 26px; line-height: 40px; }
-      #hud button.on { border-color: #ffb347; background: #3a2340; }
-      #hud button.again { margin-left: auto; }
-      /* prototype HUD */
+      #hud .bar button { position: relative; flex: 0 0 auto; width: 66px; height: 76px; border-radius: 14px; border: 0; background: var(--card); box-shadow: inset 0 -4px 0 #261c47, inset 0 2px 0 #5d4a96; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: 600 11px var(--font); padding: 2px; }
+      #hud .bar button img { height: 40px; }
+      #hud .bar button b { font-size: 26px; line-height: 40px; }
+      #hud .bar button.on { background: #5a3f8f; box-shadow: inset 0 -4px 0 #2e2052, inset 0 2px 0 #8b73cc, 0 0 0 3px var(--gold); }
+      #hud .bar button.again { margin-left: auto; }
+      #hud .bar button:disabled { opacity: .35; }
+      #hud .bar .count { position: absolute; top: 3px; right: 6px; font: 700 14px var(--font); color: var(--gold); text-shadow: 0 2px 0 var(--ink); }
+
+      /* top: resources and the goal */
       #hud .top { position: absolute; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
-      #hud .chip { background: rgba(13,10,23,.78); border: 1px solid #3b2a55; border-radius: 999px; padding: 5px 10px; font: 700 13px system-ui, sans-serif; white-space: nowrap; }
-      #hud .chip small { opacity: .6; font-weight: 600; }
-      #hud .goal { position: absolute; top: calc(env(safe-area-inset-top) + 76px); left: 8px; right: 8px; background: rgba(58,35,64,.9); border: 1px solid #ffb347; border-radius: 12px; padding: 7px 10px; font: 600 13px/1.35 system-ui, sans-serif; pointer-events: none; }
-      #hud .goal b { color: #ffcf7a; }
+      #hud .chip { background: var(--inset); box-shadow: inset 0 3px 0 rgba(8,3,18,.55), inset 0 -1px 0 rgba(255,220,200,.14); border-radius: 999px; padding: 4px 11px 4px 6px; font: 700 15px var(--font); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+      #hud .chip small { color: var(--soft); font-weight: 600; font-size: 12px; }
+      #hud .chip.menu { pointer-events: auto; margin-left: auto; }
+      #hud .goal { position: absolute; top: calc(env(safe-area-inset-top) + 82px); left: 8px; right: 8px; background: var(--planks) center/220px; border-radius: 12px; padding: 8px 12px; font: 600 14px/1.35 var(--font); pointer-events: none; box-shadow: inset 0 0 0 999px rgba(36,27,61,.55), inset 0 -4px 0 rgba(8,3,18,.6), 0 0 0 2px #6b4f2a; text-shadow: 0 1px 0 var(--ink); }
+      #hud .goal b { color: var(--gold); }
+      #hud .goal.guide { box-shadow: inset 0 0 0 999px rgba(26,60,30,.6), inset 0 -4px 0 rgba(8,3,18,.6), 0 0 0 2px var(--green); }
+      #hud .goal.guide b { color: #c4f5a6; }
+
+      /* buttons: raised, hard edges, light from above */
       #hud .actions { position: absolute; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 10px); display: flex; gap: 8px; justify-content: space-between; pointer-events: auto; }
-      #hud .btn { pointer-events: auto; border: 2px solid #3b2a55; background: #1c1430; color: #f3e9ff; border-radius: 14px; padding: 10px 14px; font: 800 15px system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-      #hud .btn small { font: 600 11px system-ui, sans-serif; opacity: .75; }
-      #hud .btn.big { padding: 14px 20px; font-size: 17px; flex: 1; white-space: nowrap; }
+      #hud .btn { position: relative; pointer-events: auto; border: 0; background: var(--card); box-shadow: inset 0 -4px 0 #261c47, inset 0 2px 0 #5d4a96; color: var(--text); border-radius: 14px; padding: 10px 14px 12px; font: 700 16px var(--font); display: flex; flex-direction: column; align-items: center; gap: 2px; text-shadow: 0 2px 0 var(--ink); }
+      #hud .btn:active:not(:disabled) { transform: scale(.95); }
+      #hud .btn small { font: 600 12px var(--font); color: var(--soft); text-shadow: none; }
+      #hud .btn.big { padding: 14px 20px 16px; font-size: 19px; flex: 1; white-space: nowrap; flex-direction: row; justify-content: center; gap: 8px; }
+      #hud .btn.go { background: var(--gold); color: var(--ink); text-shadow: none; box-shadow: inset 0 -5px 0 #d9951a, inset 0 2px 0 #fff0a8; }
+      #hud .btn.go small { color: #6b4a10; }
+      #hud .btn.ok { background: var(--green); color: var(--ink); text-shadow: none; box-shadow: inset 0 -5px 0 #4fa836, inset 0 2px 0 #c4f5a6; }
+      #hud .btn.ok small { color: #24521a; }
+      #hud .btn:disabled { opacity: .45; filter: grayscale(.4); }
+      #hud .btn .badge { position: absolute; top: -8px; right: -6px; background: #ff5a3c; color: #fff; border-radius: 999px; min-width: 24px; height: 24px; font: 700 14px/24px var(--font); text-align: center; padding: 0 5px; box-sizing: border-box; box-shadow: inset 0 -3px 0 #b8321c; text-shadow: none; }
       #hud .end .btn.big { flex: 0 0 auto; min-width: 220px; }
-      #hud .card .btn { flex: 0 0 104px; width: 104px; padding: 8px 6px; }
+      #hud .card .btn { flex: 0 0 108px; width: 108px; padding: 8px 6px 10px; font-size: 15px; }
       #hud .card .btn small { white-space: normal; text-align: center; }
-      #hud .chip.menu { pointer-events: auto; color: #f3e9ff; margin-left: auto; }
-      #hud .btn.go { background: #7a2e1f; border-color: #ffb347; }
-      #hud .btn.ok { background: #2a5a30; border-color: #8be07a; }
-      #hud .btn:disabled { opacity: .45; }
-      #hud .sheet-back { position: absolute; inset: 0; background: rgba(0,0,0,.35); pointer-events: auto; display: flex; align-items: flex-end; }
-      #hud .sheet { width: 100%; max-height: 72%; overflow-y: auto; background: #170f27; border-top: 2px solid #3b2a55; border-radius: 20px 20px 0 0; padding: 14px 14px calc(env(safe-area-inset-bottom) + 16px); box-sizing: border-box; }
-      #hud .sheet-head { display: flex; align-items: center; justify-content: space-between; }
-      #hud .sheet h2 { margin: 0; font: 800 19px system-ui, sans-serif; }
-      #hud .sheet p { margin: 8px 0; font: 500 14px/1.45 system-ui, sans-serif; color: #d9cbef; }
-      #hud .sheet .x { padding: 6px 12px; }
+
+      /* panels: planks under a beam, like the idle's sheets */
+      #hud .sheet-back { position: absolute; inset: 0; background: rgba(8,4,18,.4); pointer-events: auto; display: flex; align-items: flex-end; }
+      #hud .sheet { position: relative; width: 100%; max-height: 74%; display: flex; flex-direction: column; box-sizing: border-box; padding: 0 12px calc(env(safe-area-inset-bottom) + 16px); background: var(--planks) top/260px; background-color: var(--panel); box-shadow: inset 0 0 0 999px rgba(23,19,42,.28); animation: up .24s ease-out; }
+      @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+      #hud .sheet-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 62px; margin: -20px -24px 8px; padding: 0 22px 0 30px; background: var(--beam) center/100% 100%; }
+      #hud .sheet-body { overflow-y: auto; flex: 1 1 auto; }
+      #hud .sheet h2 { margin: 0; font: 700 23px var(--font); text-shadow: 0 2px 0 var(--ink); }
+      #hud .sheet p { margin: 8px 2px; font: 600 15px/1.45 var(--font); color: var(--soft); text-shadow: 0 1px 0 var(--ink); }
+      #hud .sheet p b { color: var(--text); }
+      #hud .btn.x { box-shadow: none; background: none; }
+      #hud .x { width: 44px; height: 44px; border: 0; background: none; padding: 0; pointer-events: auto; }
+      #hud .x img { width: 30px; height: 30px; filter: drop-shadow(0 2px 0 rgba(8,3,18,.6)); }
       #hud .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
       #hud .row .btn { flex: 1 1 140px; }
-      #hud .card { display: flex; gap: 10px; align-items: center; background: #21173a; border: 1px solid #3b2a55; border-radius: 14px; padding: 10px; margin-top: 10px; }
-      #hud .card .info { flex: 1; font: 600 13px/1.4 system-ui, sans-serif; }
-      #hud .card .info b { font-size: 15px; display: block; }
-      #hud .card.locked { opacity: .5; }
-      #hud .card img { height: 44px; }
+      #hud .card { display: flex; gap: 10px; align-items: center; background: var(--inset); box-shadow: inset 0 3px 0 rgba(8,3,18,.55), inset 0 -1px 0 rgba(255,220,200,.14); border-radius: 14px; padding: 10px; margin-top: 8px; }
+      #hud .card .info { flex: 1; font: 600 14px/1.4 var(--font); color: var(--soft); }
+      #hud .card .info b { font-size: 16px; display: block; color: var(--text); }
+      #hud .card.locked { opacity: .6; }
+      #hud .card > img, #hud .card .pic { height: 52px; width: 52px; object-fit: contain; flex: 0 0 52px; }
       #hud .queue { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
-      #hud .queue img { height: 26px; }
-      #hud .toast { position: absolute; left: 50%; top: 42%; transform: translateX(-50%); background: rgba(13,10,23,.92); border: 1px solid #ffb347; border-radius: 12px; padding: 10px 14px; font: 700 14px system-ui, sans-serif; transition: opacity .4s; max-width: 80%; text-align: center; }
+      #hud .queue img { height: 28px; }
+      #hud .soon { opacity: .55; }
+
+      /* introductions */
+      #hud .intro { text-align: center; }
+      #hud .intro .btn { width: 100%; margin-top: 10px; }
+      #hud .intro .big-icon { margin: 6px 0; }
+      #hud .intro .big-icon img { height: 96px; filter: drop-shadow(0 4px 0 rgba(8,3,18,.5)); }
+      #hud .intro ul { padding-left: 0; list-style: none; }
+      #hud .intro li { margin: 4px 0; }
+
+      #hud .toast { position: absolute; left: 50%; top: 42%; transform: translateX(-50%); background: var(--planks) center/200px; box-shadow: inset 0 0 0 999px rgba(36,27,61,.6), 0 0 0 2px var(--gold); border-radius: 12px; padding: 10px 16px; font: 700 16px var(--font); transition: opacity .4s; max-width: 80%; text-align: center; text-shadow: 0 2px 0 var(--ink); }
       #hud .toast.out { opacity: 0; }
       #hud .end { position: absolute; inset: 0; background: rgba(8,6,14,.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: auto; text-align: center; padding: 20px; }
-      #hud .end .stars { font-size: 54px; letter-spacing: 6px; color: #ffcf5a; }
-      #hud .end h2 { margin: 0; font: 900 26px system-ui, sans-serif; }
-      #hud .end p { margin: 0; font: 600 16px/1.5 system-ui, sans-serif; color: #d9cbef; }
-      #hud .bar .count { position: absolute; top: 4px; right: 6px; font: 800 13px system-ui, sans-serif; color: #ffcf7a; }
-      #hud .bar button { position: relative; }
-      #hud .bar button:disabled { opacity: .35; }
-      .hand { position: fixed; z-index: 50; font-size: 42px; pointer-events: none; display: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); animation: poke .9s ease-in-out infinite; }
+      #hud .end .stars { font-size: 54px; }
+      #hud .end h2 { margin: 0; font: 700 28px var(--font); text-shadow: 0 2px 0 var(--ink); }
+      #hud .end p { margin: 0; font: 600 17px/1.5 var(--font); color: var(--soft); }
+
+      /* the guiding hand: the idle's bony finger */
+      .hand { position: fixed; z-index: 50; width: 40px; height: 80px; pointer-events: none; display: none; background: center/contain no-repeat; filter: drop-shadow(0 3px 2px rgba(0,0,0,.6)); animation: poke .9s ease-in-out infinite; }
       @keyframes poke { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
-      #hud .btn .badge { position: absolute; top: -8px; right: -6px; background: #ff5a3c; color: #fff; border-radius: 999px; min-width: 22px; height: 22px; font: 800 13px/22px system-ui, sans-serif; text-align: center; padding: 0 5px; box-sizing: border-box; }
-      #hud .btn { position: relative; }
-      #hud .intro { text-align: center; }
-      #hud .intro .btn { width: 100%; margin-top: 8px; }
-      #hud .intro .big-icon { font-size: 56px; margin: 4px 0; }
-      #hud .goal.guide { border-color: #8be07a; background: rgba(32,60,36,.92); }
-      #hud .goal.guide b { color: #b8f5a8; }
-      #hud .soon { opacity: .55; }
     </style>
-  <script type="module" crossorigin src="./index-3vkcrrka.js"></script></head>
+  <script type="module" crossorigin src="./index-rt93c34m.js"></script></head>
   <body>
     <div id="game"></div>
     <div id="hud"></div>
