@@ -23,6 +23,10 @@
       #hud .bar button b { font-size: 26px; line-height: 40px; }
       #hud .bar button.on { background: #5a3f8f; box-shadow: inset 0 -4px 0 #2e2052, inset 0 2px 0 #8b73cc, 0 0 0 3px var(--gold); }
       #hud .bar button.again { margin-left: auto; }
+      #hud .bar button { flex: 1 1 0; min-width: 42px; max-width: 66px; }
+      #hud .bar button img { max-width: 100%; object-fit: contain; }
+      #hud .bar button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #hud .btn.retreat { flex-direction: row; gap: 4px; position: absolute; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 92px); pointer-events: auto; padding: 6px 12px; font-size: 13px; }
       #hud .bar button:disabled { opacity: .35; }
       #hud .bar .count { position: absolute; top: 3px; right: 6px; font: 700 14px var(--font); color: var(--gold); text-shadow: 0 2px 0 var(--ink); }
 
@@ -121,7 +125,7 @@
       .hand { position: fixed; z-index: 50; width: 40px; height: 80px; pointer-events: none; display: none; background: center/contain no-repeat; filter: drop-shadow(0 3px 2px rgba(0,0,0,.6)); animation: poke .9s ease-in-out infinite; }
       @keyframes poke { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
     </style>
-  <script type="module" crossorigin src="./index-pc4ezznc.js"></script></head>
+  <script type="module" crossorigin src="./index-fzfdj6kw.js"></script></head>
   <body>
     <div id="game"></div>
     <div id="hud"></div>
