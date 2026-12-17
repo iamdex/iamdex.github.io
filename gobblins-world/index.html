@@ -31,10 +31,24 @@
       #hud .chip { background: var(--inset); box-shadow: inset 0 3px 0 rgba(8,3,18,.55), inset 0 -1px 0 rgba(255,220,200,.14); border-radius: 999px; padding: 4px 11px 4px 6px; font: 700 15px var(--font); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
       #hud .chip small { color: var(--soft); font-weight: 600; font-size: 12px; }
       #hud .chip.menu { pointer-events: auto; margin-left: auto; }
-      #hud .goal { position: absolute; top: calc(env(safe-area-inset-top) + 82px); left: 8px; right: 8px; background: var(--planks) center/220px; border-radius: 12px; padding: 8px 12px; font: 600 14px/1.35 var(--font); pointer-events: none; box-shadow: inset 0 0 0 999px rgba(36,27,61,.55), inset 0 -4px 0 rgba(8,3,18,.6), 0 0 0 2px #6b4f2a; text-shadow: 0 1px 0 var(--ink); }
-      #hud .goal b { color: var(--gold); }
-      #hud .goal.guide { box-shadow: inset 0 0 0 999px rgba(26,60,30,.6), inset 0 -4px 0 rgba(8,3,18,.6), 0 0 0 2px var(--green); }
-      #hud .goal.guide b { color: #c4f5a6; }
+      #hud .btn.goal-btn { position: absolute; top: calc(env(safe-area-inset-top) + 82px); left: 8px; flex-direction: row; gap: 6px; padding: 5px 12px 7px 6px; border-radius: 999px; font-size: 14px; }
+      #hud .btn.goal-btn.guide { background: #2f5a2c; box-shadow: inset 0 -4px 0 #1d3a1b, inset 0 2px 0 #5d9a4f; }
+      #hud .btn.goal-btn.new { animation: wiggle .7s ease-in-out 2; }
+      @keyframes wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-6deg) scale(1.08); } 40% { transform: rotate(5deg) scale(1.08); } 60% { transform: rotate(-3deg); } }
+      #hud .peek { position: absolute; top: calc(env(safe-area-inset-top) + 128px); left: 8px; max-width: min(78%, 360px); background: var(--planks) center/220px; border-radius: 12px; padding: 7px 11px; font: 600 13px/1.35 var(--font); pointer-events: none; box-shadow: inset 0 0 0 999px rgba(36,27,61,.6), inset 0 -3px 0 rgba(8,3,18,.6), 0 0 0 2px #6b4f2a; text-shadow: 0 1px 0 var(--ink); transition: opacity .4s, transform .4s; }
+      #hud .peek::before { content: ""; position: absolute; top: -7px; left: 22px; border: 7px solid transparent; border-top: 0; border-bottom-color: #6b4f2a; }
+      #hud .peek.hide { opacity: 0; transform: translateY(-8px); }
+      #hud .peek b { color: var(--gold); }
+      #hud .peek.guide { box-shadow: inset 0 0 0 999px rgba(26,60,30,.6), inset 0 -3px 0 rgba(8,3,18,.6), 0 0 0 2px var(--green); }
+      #hud .peek.guide::before { border-bottom-color: var(--green); }
+      #hud .peek.guide b { color: #c4f5a6; }
+      #hud .goal-list { list-style: none; margin: 10px 2px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+      #hud .goal-list li { display: flex; align-items: center; gap: 10px; font: 600 15px var(--font); color: var(--soft); padding: 8px 10px; border-radius: 10px; background: rgba(23,19,42,.45); }
+      #hud .goal-list li i { font-style: normal; width: 1.3em; text-align: center; color: var(--soft); }
+      #hud .goal-list li.done { opacity: .6; }
+      #hud .goal-list li.next { color: var(--text); box-shadow: 0 0 0 2px var(--gold); }
+      #hud .goal-list li b { color: var(--text); }
+      #hud .goal-now .info span b { color: var(--gold); display: inline; }
 
       /* buttons: raised, hard edges, light from above */
       #hud .actions { position: absolute; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 10px); display: flex; gap: 8px; justify-content: space-between; pointer-events: auto; }
@@ -96,7 +110,7 @@
       .hand { position: fixed; z-index: 50; width: 40px; height: 80px; pointer-events: none; display: none; background: center/contain no-repeat; filter: drop-shadow(0 3px 2px rgba(0,0,0,.6)); animation: poke .9s ease-in-out infinite; }
       @keyframes poke { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
     </style>
-  <script type="module" crossorigin src="./index-shk9bgqf.js"></script></head>
+  <script type="module" crossorigin src="./index-jmm8qeq3.js"></script></head>
   <body>
     <div id="game"></div>
     <div id="hud"></div>
