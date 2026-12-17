@@ -124,7 +124,7 @@
       /* ===== "pietra e candele": slate, violet runes, skull candles (overrides the wood look above) ===== */
       :root { --card: #3d3656; --panel: #1f1a2e; --edge: #55497a; --rune: #c39bff; --slate-dark: #17131f; --amber: #f2a541; }
       /* panels: rune frame around a slate floor, carved plaque for the title, candles on the corners */
-      #hud .sheet { background: linear-gradient(rgba(20,16,32,.62), rgba(20,16,32,.72)), var(--stone) 0 0/150px; box-shadow: none; border-style: solid; border-color: transparent; border-width: 18px 16px 0; border-image: var(--frame) 64 64 0 fill / 18px 16px 0 round; padding: 0 8px calc(env(safe-area-inset-bottom) + 14px); overflow: visible; }
+      #hud .sheet { background: radial-gradient(ellipse at 50% 0%, #3a3354, #2a2440 60%, #221d34); box-shadow: none; border-style: solid; border-color: transparent; border-width: 18px 16px 0; border-image: var(--frame) 64 64 0 / 18px 16px 0 stretch; padding: 0 8px calc(env(safe-area-inset-bottom) + 14px); overflow: visible; }
       #hud .sheet::before, #hud .sheet::after { content: ""; position: absolute; top: -112px; width: 46px; height: 86px; background: var(--candles) bottom/contain no-repeat; pointer-events: none; animation: flicker 2.6s ease-in-out infinite; z-index: 2; }
       #hud .sheet::before { left: -6px; }
       #hud .sheet::after { right: -6px; transform: scaleX(-1); animation-delay: -1.3s; }
@@ -136,7 +136,7 @@
       #hud .sheet-body { padding: 0 2px; }
       #hud .sheet p { color: #c9bfe3; }
       /* cards: a slab set into the floor */
-      #hud .card { background: linear-gradient(rgba(14,11,24,.6), rgba(14,11,24,.72)), var(--stone) 0 0/110px; border: 2px solid #4b4168; box-shadow: inset 0 2px 0 rgba(0,0,0,.45), inset 0 -1px 0 rgba(195,155,255,.12), 0 2px 0 rgba(0,0,0,.35); border-radius: 10px; }
+      #hud .card { background: linear-gradient(#1c1729, #221c32); border: 2px solid #463c62; box-shadow: inset 0 2px 0 rgba(0,0,0,.45), inset 0 -1px 0 rgba(195,155,255,.12), 0 2px 0 rgba(0,0,0,.35); border-radius: 10px; }
       #hud .goal-list li { background: rgba(14,11,24,.55); border: 1px solid #3d3456; border-radius: 8px; }
       #hud .goal-list li.next { box-shadow: 0 0 0 2px var(--rune), 0 0 12px rgba(195,155,255,.35); }
       /* buttons: carved stone; green and amber ones glow like runes */
@@ -148,10 +148,10 @@
       #hud .x img { width: 34px; height: 34px; }
       #hud .btn .badge { border: 2px solid #3a0d06; }
       /* the top chips: little slate tablets */
-      #hud .chip { background: linear-gradient(rgba(16,12,26,.72), rgba(16,12,26,.8)), var(--stone) 0 0/90px; border: 2px solid #3f3659; border-radius: 9px; box-shadow: inset 0 2px 0 rgba(0,0,0,.4), 0 2px 0 rgba(0,0,0,.35); }
+      #hud .chip { background: linear-gradient(#2a2440, #1d182c); border: 2px solid #3f3659; border-radius: 9px; box-shadow: inset 0 2px 0 rgba(0,0,0,.4), 0 2px 0 rgba(0,0,0,.35); }
       #hud .btn.goal-btn { border-radius: 10px; }
       #hud .btn.goal-btn.guide { background: linear-gradient(#4f8f3e, #2c5a24); border-color: #10260c; }
-      #hud .peek, #hud .toast { background: linear-gradient(rgba(20,16,32,.82), rgba(20,16,32,.88)), var(--stone) 0 0/110px; box-shadow: 0 0 0 2px #5b4a86, 0 0 14px rgba(195,155,255,.3), 0 4px 0 rgba(0,0,0,.4); border-radius: 10px; }
+      #hud .peek, #hud .toast { background: linear-gradient(#2e2746, #211c33); box-shadow: 0 0 0 2px #5b4a86, 0 0 14px rgba(195,155,255,.3), 0 4px 0 rgba(0,0,0,.4); border-radius: 10px; }
       #hud .peek::before { border-bottom-color: #5b4a86; }
       #hud .peek.guide { box-shadow: 0 0 0 2px var(--green), 0 0 14px rgba(126,217,87,.3); }
       /* battle bar: stone slots, the chosen one lit by runes */
@@ -159,7 +159,7 @@
       #hud .bar button.on { background: linear-gradient(#6a4fa3, #3d2b66); box-shadow: inset 0 2px 0 rgba(255,255,255,.2), 0 0 0 2px var(--rune), 0 0 14px rgba(195,155,255,.55); }
       /* the camps: one niche cut in the stone per place; ready Gobblins sit in theirs, those in training show as shades lit by a candle */
       #hud .army-slots { display: grid; grid-template-columns: repeat(var(--cols, 8), 1fr); grid-auto-flow: dense; gap: 4px; margin: 4px 2px 8px; }
-      #hud .army-slots i { position: relative; height: 38px; border-radius: 8px 8px 4px 4px; border: 2px solid #120e1a; background: radial-gradient(ellipse at 50% 30%, rgba(60,50,90,.35), rgba(8,6,14,.85)), var(--stone) 0 0/70px; box-shadow: inset 0 4px 6px rgba(0,0,0,.75), 0 1px 0 rgba(195,155,255,.12); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      #hud .army-slots i { position: relative; height: 38px; border-radius: 8px 8px 4px 4px; border: 2px solid #120e1a; background: radial-gradient(ellipse at 50% 30%, #2b2440, #120e1b); box-shadow: inset 0 4px 6px rgba(0,0,0,.75), 0 1px 0 rgba(195,155,255,.12); display: flex; align-items: center; justify-content: center; overflow: hidden; }
       #hud .army-slots img { height: 82%; max-width: 92%; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(0,0,0,.6)); }
       #hud .army-slots .ready { box-shadow: inset 0 4px 6px rgba(0,0,0,.6), inset 0 0 10px rgba(195,155,255,.35), 0 0 0 1px rgba(195,155,255,.25); }
       #hud .army-slots .coming img { filter: grayscale(.7) brightness(.55) drop-shadow(0 0 4px rgba(255,170,70,.8)); opacity: .75; }
@@ -168,7 +168,7 @@
       #hud .end { background: radial-gradient(ellipse at 50% 40%, rgba(40,26,70,.82), rgba(8,6,14,.92)); }
       #hud .end h2 { text-shadow: 0 2px 0 var(--ink), 0 0 16px rgba(195,155,255,.55); }
     </style>
-  <script type="module" crossorigin src="./index-5d7dj7qx.js"></script></head>
+  <script type="module" crossorigin src="./index-f3yjft6m.js"></script></head>
   <body>
     <div id="game"></div>
     <div id="hud"></div>
