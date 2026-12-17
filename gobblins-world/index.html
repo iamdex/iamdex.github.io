@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a17" />
     <meta name="robots" content="noindex" />
-    <title>Gobblins World · prova della battaglia</title>
+    <title>Gobblins World · prototipo</title>
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0a17; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; font-family: system-ui, sans-serif; }
       #game { position: fixed; inset: 0; }
@@ -17,8 +17,49 @@
       #hud button b { font-size: 26px; line-height: 40px; }
       #hud button.on { border-color: #ffb347; background: #3a2340; }
       #hud button.again { margin-left: auto; }
+      /* prototype HUD */
+      #hud .top { position: absolute; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+      #hud .chip { background: rgba(13,10,23,.78); border: 1px solid #3b2a55; border-radius: 999px; padding: 5px 10px; font: 700 13px system-ui, sans-serif; white-space: nowrap; }
+      #hud .chip small { opacity: .6; font-weight: 600; }
+      #hud .goal { position: absolute; top: calc(env(safe-area-inset-top) + 76px); left: 8px; right: 8px; background: rgba(58,35,64,.9); border: 1px solid #ffb347; border-radius: 12px; padding: 7px 10px; font: 600 13px/1.35 system-ui, sans-serif; pointer-events: none; }
+      #hud .goal b { color: #ffcf7a; }
+      #hud .actions { position: absolute; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 10px); display: flex; gap: 8px; justify-content: space-between; pointer-events: auto; }
+      #hud .btn { pointer-events: auto; border: 2px solid #3b2a55; background: #1c1430; color: #f3e9ff; border-radius: 14px; padding: 10px 14px; font: 800 15px system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+      #hud .btn small { font: 600 11px system-ui, sans-serif; opacity: .75; }
+      #hud .btn.big { padding: 14px 20px; font-size: 17px; flex: 1; white-space: nowrap; }
+      #hud .end .btn.big { flex: 0 0 auto; min-width: 220px; }
+      #hud .card .btn { flex: 0 0 104px; width: 104px; padding: 8px 6px; }
+      #hud .card .btn small { white-space: normal; text-align: center; }
+      #hud .chip.menu { pointer-events: auto; color: #f3e9ff; margin-left: auto; }
+      #hud .btn.go { background: #7a2e1f; border-color: #ffb347; }
+      #hud .btn.ok { background: #2a5a30; border-color: #8be07a; }
+      #hud .btn:disabled { opacity: .45; }
+      #hud .sheet-back { position: absolute; inset: 0; background: rgba(0,0,0,.35); pointer-events: auto; display: flex; align-items: flex-end; }
+      #hud .sheet { width: 100%; max-height: 72%; overflow-y: auto; background: #170f27; border-top: 2px solid #3b2a55; border-radius: 20px 20px 0 0; padding: 14px 14px calc(env(safe-area-inset-bottom) + 16px); box-sizing: border-box; }
+      #hud .sheet-head { display: flex; align-items: center; justify-content: space-between; }
+      #hud .sheet h2 { margin: 0; font: 800 19px system-ui, sans-serif; }
+      #hud .sheet p { margin: 8px 0; font: 500 14px/1.45 system-ui, sans-serif; color: #d9cbef; }
+      #hud .sheet .x { padding: 6px 12px; }
+      #hud .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+      #hud .row .btn { flex: 1 1 140px; }
+      #hud .card { display: flex; gap: 10px; align-items: center; background: #21173a; border: 1px solid #3b2a55; border-radius: 14px; padding: 10px; margin-top: 10px; }
+      #hud .card .info { flex: 1; font: 600 13px/1.4 system-ui, sans-serif; }
+      #hud .card .info b { font-size: 15px; display: block; }
+      #hud .card.locked { opacity: .5; }
+      #hud .card img { height: 44px; }
+      #hud .queue { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+      #hud .queue img { height: 26px; }
+      #hud .toast { position: absolute; left: 50%; top: 42%; transform: translateX(-50%); background: rgba(13,10,23,.92); border: 1px solid #ffb347; border-radius: 12px; padding: 10px 14px; font: 700 14px system-ui, sans-serif; transition: opacity .4s; max-width: 80%; text-align: center; }
+      #hud .toast.out { opacity: 0; }
+      #hud .end { position: absolute; inset: 0; background: rgba(8,6,14,.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: auto; text-align: center; padding: 20px; }
+      #hud .end .stars { font-size: 54px; letter-spacing: 6px; color: #ffcf5a; }
+      #hud .end h2 { margin: 0; font: 900 26px system-ui, sans-serif; }
+      #hud .end p { margin: 0; font: 600 16px/1.5 system-ui, sans-serif; color: #d9cbef; }
+      #hud .bar .count { position: absolute; top: 4px; right: 6px; font: 800 13px system-ui, sans-serif; color: #ffcf7a; }
+      #hud .bar button { position: relative; }
+      #hud .bar button:disabled { opacity: .35; }
     </style>
-  <script type="module" crossorigin src="./index-mq3fdjn9.js"></script></head>
+  <script type="module" crossorigin src="./index-tvf8shx9.js"></script></head>
   <body>
     <div id="game"></div>
     <div id="hud"></div>
