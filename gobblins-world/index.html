@@ -180,8 +180,14 @@
       #hud .card.evolving { box-shadow: 0 0 0 2px var(--rune), 0 0 16px rgba(195,155,255,.45); animation: soul 2.4s ease-in-out infinite; }
       @keyframes soul { 50% { filter: brightness(1.12); } }
       #hud .sheet-head h2.long { font-size: 16px; }
+      /* Calderone: recipes, with missing ingredients in red */
+      #hud .card.spell > img { height: 56px; width: 56px; object-fit: contain; flex: 0 0 56px; filter: drop-shadow(0 3px 0 rgba(0,0,0,.5)); }
+      #hud .card .info .recipe span { white-space: nowrap; color: var(--text); }
+      #hud .card .info .recipe span.short { color: #ff7a66; }
+      #hud .card .info .recipe span.short img { filter: grayscale(.6) brightness(.7); }
+      #hud .sheet p small { display: block; margin-top: 2px; font-size: 12.5px; color: #9d92ba; }
     </style>
-  <script type="module" crossorigin src="./index-w79kvgp9.js"></script></head>
+  <script type="module" crossorigin src="./index-cyxvp2cc.js"></script></head>
   <body>
     <div id="game"></div>
     <div id="hud"></div>
