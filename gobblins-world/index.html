@@ -161,11 +161,17 @@
       /* battle bar: stone slots, the chosen one lit by runes */
       #hud .bar button { background: linear-gradient(#4a4266, #2d2741); border: 2px solid #15111d; border-radius: 10px; box-shadow: inset 0 2px 0 rgba(255,255,255,.12), inset 0 -4px 0 rgba(0,0,0,.35); }
       #hud .bar button.on { background: linear-gradient(#6a4fa3, #3d2b66); box-shadow: inset 0 2px 0 rgba(255,255,255,.2), 0 0 0 2px var(--rune), 0 0 14px rgba(195,155,255,.55); }
-      #hud .army-bar { border: 1px solid #3d3456; }
+      /* army bar: a groove cut in the stone, one notch per place; ready places glow violet, those in training burn amber */
+      #hud .army-bar { position: relative; height: 16px; border-radius: 8px; border: 2px solid #120e1a; background: linear-gradient(rgba(10,8,16,.75), rgba(10,8,16,.6)), var(--stone) 0 0/80px; box-shadow: inset 0 3px 2px rgba(0,0,0,.6), 0 1px 0 rgba(195,155,255,.15); }
+      #hud .army-bar::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 calc(var(--slot, 10%) - 2px), rgba(10,7,18,.85) calc(var(--slot, 10%) - 2px) var(--slot, 10%)); }
+      #hud .army-bar .ready { position: relative; background: linear-gradient(#e6d2ff, #a06cf0 45%, #5d2fb0); box-shadow: 0 0 8px rgba(195,155,255,.8); animation: soul 2.4s ease-in-out infinite; }
+      #hud .army-bar .coming { background: repeating-linear-gradient(110deg, #ffd27a 0 7px, #e08a2a 7px 14px); background-size: 200% 100%; box-shadow: 0 0 8px rgba(242,165,65,.6); animation: ember 1.2s linear infinite; }
+      @keyframes soul { 50% { filter: brightness(1.25); box-shadow: 0 0 12px rgba(205,170,255,.95); } }
+      @keyframes ember { to { background-position: -28px 0; } }
       #hud .end { background: radial-gradient(ellipse at 50% 40%, rgba(40,26,70,.82), rgba(8,6,14,.92)); }
       #hud .end h2 { text-shadow: 0 2px 0 var(--ink), 0 0 16px rgba(195,155,255,.55); }
     </style>
-  <script type="module" crossorigin src="./index-5a6w0ja0.js"></script></head>
+  <script type="module" crossorigin src="./index-5z0gd5fw.js"></script></head>
   <body>
     <div id="game"></div>
     <div id="hud"></div>
