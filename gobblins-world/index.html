@@ -170,6 +170,15 @@
       #hud .card .info .camp-stars { display: block; margin: 2px 0 3px; }
       #hud .card .info .nw { white-space: nowrap; }
       #hud .card > img, #hud .card .pic { height: 58px; width: 58px; flex-basis: 58px; }
+      #hud .army-row { min-height: 42px; align-items: center; align-content: flex-start; }
+      #hud .army-row .empty { color: var(--soft); font-size: 13px; }
+      #hud .queue-slots { display: grid; grid-template-columns: repeat(10, 1fr); grid-auto-flow: dense; gap: 4px; margin: 2px 0 6px; }
+      #hud .queue-slots i { position: relative; height: 34px; border-radius: 7px; border: 2px solid #120e1a; background: radial-gradient(ellipse at 50% 30%, #2b2440, #120e1b); box-shadow: inset 0 3px 5px rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; overflow: hidden; font-style: normal; }
+      #hud .queue-slots i.full { cursor: pointer; pointer-events: auto; box-shadow: inset 0 3px 5px rgba(0,0,0,.6), 0 0 0 1px rgba(255,170,70,.45); }
+      #hud .queue-slots i.full:active { transform: scale(.92); }
+      #hud .queue-slots img { height: 80%; max-width: 90%; object-fit: contain; filter: grayscale(.5) brightness(.75) drop-shadow(0 0 3px rgba(255,170,70,.7)); }
+      #hud .queue-slots i.busy img { filter: drop-shadow(0 0 4px rgba(255,170,70,.9)); }
+      #hud .queue-slots i small { position: absolute; bottom: 0; left: 0; right: 0; font: 700 9.5px/12px var(--font); color: #ffcf8a; background: rgba(10,6,18,.75); text-align: center; }
       #hud .army-label { margin: 8px 2px 4px; font: 600 13px var(--font); color: var(--soft); }
       #hud .army-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
       #hud .army-chip { display: flex; align-items: center; gap: 4px; padding: 3px 9px 3px 4px; border-radius: 999px; background: radial-gradient(ellipse at 50% 30%, #2b2440, #160f24); border: 2px solid #120e1a; box-shadow: 0 0 0 1px rgba(195,155,255,.22), inset 0 0 8px rgba(195,155,255,.25); font-style: normal; }
@@ -261,7 +270,7 @@
       #hud a { color: var(--gold); font-weight: 700; }
       #hud .title-menu .version { font-size: 12px; color: #cfc3ee; opacity: 1; }
 </style>
-  <script type="module" crossorigin src="./index-1v0y93xf.js"></script></head>
+  <script type="module" crossorigin src="./index-y9cfepkp.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
