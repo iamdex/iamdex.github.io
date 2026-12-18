@@ -46,6 +46,7 @@
       #hud .chip.scout[hidden] { display: none; }
       #hud .chip.scout { position: fixed; border: 0; color: #ffcf7a; right: 14px; bottom: calc(env(safe-area-inset-bottom) + 96px); font-size: 16px; }
       #hud .spy-report .info span { display: block; margin-top: 4px; }
+      #hud .den-state .den-line { margin: 3px 0; }
       #hud .btn.goal-btn { position: absolute; top: calc(env(safe-area-inset-top) + 50px); left: 8px; flex-direction: row; gap: 6px; padding: 5px 12px 7px 6px; border-radius: 999px; font-size: 14px; }
       #hud .btn.goal-btn.guide { background: #2f5a2c; box-shadow: inset 0 -4px 0 #1d3a1b, inset 0 2px 0 #5d9a4f; }
       #hud .btn.goal-btn.new { animation: wiggle .7s ease-in-out 2; }
@@ -173,8 +174,9 @@
       #hud .btn.btn.ok small .why, #hud .btn.btn:disabled small .why, #hud .btn.btn small .why.why b { color: #ffb38a; }
       /* Top bar: resources in the first row, the rest between the scroll and the gear. */
       #hud .top .res, #hud .top .sec { display: flex; gap: 6px; width: 100%; }
-      #hud .top .sec { padding: 0 52px 0 56px; box-sizing: border-box; min-height: 36px; align-items: center; }
-      #hud .top.guide .sec { padding-left: 138px; }
+      /* What goes into battle (Gobblins, spells, spies, zaino): a small column on the left, under the scroll. */
+      #hud .top .sec { position: absolute; top: 96px; left: 0; width: auto; flex-direction: column; align-items: flex-start; gap: 5px; }
+      #hud .top .sec .chip { padding: 3px 9px 3px 5px; font-size: 15px; }
       #hud .btn.goal-btn span:empty { display: none; }
       #hud .btn.goal-btn:has(span:empty) { padding: 4px 6px 6px; border-radius: 10px; }
       #hud .btn.wide { width: 100%; flex: none; margin-top: 8px; }
@@ -337,7 +339,7 @@
       #hud a { color: var(--gold); font-weight: 700; }
       #hud .title-menu .version { font-size: 12px; color: #cfc3ee; opacity: 1; }
 </style>
-  <script type="module" crossorigin src="./index-hzsw3gdf.js"></script></head>
+  <script type="module" crossorigin src="./index-dfch2vf8.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
