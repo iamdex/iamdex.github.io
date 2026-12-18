@@ -205,6 +205,20 @@
       @keyframes brew { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.06); } }
       #hud .busy-note { margin-top: 6px; padding: 7px 10px; border-radius: 10px; background: rgba(195,155,255,.14); border: 1px solid rgba(195,155,255,.5); color: #efe6ff; font: 700 13.5px/1.3 var(--font); }
       #hud .busy-note.busy-note b { display: inline; color: #ffcf7a; font-size: inherit; margin: 0; }
+      /* The Locanda's hanging sign (2246x750 picture): medallion and paper placed as a share of it. */
+      #hud .notice { position: absolute; z-index: 20; left: 50%; top: calc(env(safe-area-inset-top) + 92px); width: min(94vw, 440px); aspect-ratio: 2246 / 750; margin-left: calc(min(94vw, 440px) / -2); background: var(--sign) center/100% 100% no-repeat; pointer-events: none; transform-origin: 50% -300px; animation: sign-down .55s cubic-bezier(.3, 1.5, .5, 1) both, sign-swing 1.5s ease-in-out .3s both; filter: drop-shadow(0 6px 8px rgba(0,0,0,.55)); }
+      #hud .notice.swing { animation: sign-swing 1.5s ease-in-out both; }
+      #hud .notice.up { animation: sign-up .35s ease-in both; }
+      #hud .notice-chain { position: absolute; bottom: 96%; width: 4%; height: 34px; background: var(--chain) bottom/100% auto repeat-y; -webkit-mask-image: linear-gradient(transparent, #000 85%); mask-image: linear-gradient(transparent, #000 85%); }
+      #hud .notice-chain.l { left: 10.6%; }
+      #hud .notice-chain.r { left: 85.2%; }
+      #hud .notice-pic { position: absolute; left: 7.8%; top: 44.4%; width: 10.5%; height: 31.5%; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+      #hud .notice-text { position: absolute; left: 22.5%; top: 36.3%; width: 68%; height: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font: 700 clamp(13px, 3.9vw, 17px)/1.18 var(--font); color: #3a2414; text-shadow: none; }
+      #hud .notice.long .notice-text { font-size: clamp(12px, 3.4vw, 15px); }
+      #hud .notice-text b { color: #7a2e0e; }
+      @keyframes sign-down { from { transform: translateY(calc(-100% - 140px)); } to { transform: none; } }
+      @keyframes sign-swing { 0% { rotate: 0deg; } 12% { rotate: 2.4deg; } 35% { rotate: -1.6deg; } 58% { rotate: 1deg; } 80% { rotate: -.4deg; } 100% { rotate: 0deg; } }
+      @keyframes sign-up { from { transform: none; } to { transform: translateY(calc(-100% - 140px)); } }
       #hud .army-label { margin: 8px 2px 4px; font: 600 13px var(--font); color: var(--soft); }
       #hud .army-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
       #hud .army-chip { display: flex; align-items: center; gap: 4px; padding: 3px 9px 3px 4px; border-radius: 999px; background: radial-gradient(ellipse at 50% 30%, #2b2440, #160f24); border: 2px solid #120e1a; box-shadow: 0 0 0 1px rgba(195,155,255,.22), inset 0 0 8px rgba(195,155,255,.25); font-style: normal; }
@@ -296,7 +310,7 @@
       #hud a { color: var(--gold); font-weight: 700; }
       #hud .title-menu .version { font-size: 12px; color: #cfc3ee; opacity: 1; }
 </style>
-  <script type="module" crossorigin src="./index-rw2kh2kq.js"></script></head>
+  <script type="module" crossorigin src="./index-h81rb00n.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
