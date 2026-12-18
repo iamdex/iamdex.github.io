@@ -26,6 +26,10 @@
       #hud .bar button { flex: 1 1 0; min-width: 42px; max-width: 66px; }
       #hud .bar button img { max-width: 100%; object-fit: contain; }
       #hud .bar button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .oops { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: rgba(13,10,23,.78); font-family: var(--font); color: #fff4e0; }
+      .oops > div { max-width: 320px; margin: 20px; padding: 22px; border-radius: 14px; background: linear-gradient(#2e2746, #211c33); box-shadow: 0 0 0 2px #5b4a86; text-align: center; }
+      .oops b { font-size: 21px; } .oops p { font-weight: 600; } .oops button { font: 700 18px var(--font); background: #f5b83a; color: #1b1030; border: 0; border-radius: 12px; padding: 12px 34px; box-shadow: inset 0 -4px 0 #d9951a; }
+      .oops small { display: block; margin: 0 0 14px; opacity: .6; font-size: 11px; word-break: break-word; }
       #hud .btn.speed { position: absolute; left: 8px; bottom: calc(env(safe-area-inset-bottom) + 92px); pointer-events: auto; padding: 6px 12px; font-size: 13px; min-width: 76px; }
       #hud .btn.retreat { flex-direction: row; gap: 4px; position: absolute; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 92px); pointer-events: auto; padding: 6px 12px; font-size: 13px; }
       #hud .bar button:disabled { opacity: .35; }
@@ -331,7 +335,7 @@
       #hud a { color: var(--gold); font-weight: 700; }
       #hud .title-menu .version { font-size: 12px; color: #cfc3ee; opacity: 1; }
 </style>
-  <script type="module" crossorigin src="./index-xkyhgd0z.js"></script></head>
+  <script type="module" crossorigin src="./index-4qnfga6j.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
