@@ -220,6 +220,15 @@
       @keyframes sign-swing { 0% { rotate: 0deg; } 12% { rotate: 2.4deg; } 35% { rotate: -1.6deg; } 58% { rotate: 1deg; } 80% { rotate: -.4deg; } 100% { rotate: 0deg; } }
       @keyframes sign-up { from { transform: none; } to { transform: translateY(calc(-100% - 140px)); } }
       /* Le Terre intorno: the title over the map. */
+      #hud .pvp-list { list-style: none; margin: 8px 0; padding: 0; counter-reset: pos; }
+      #hud .pvp-list li { counter-increment: pos; display: flex; align-items: baseline; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--inset); margin-top: 6px; }
+      #hud .pvp-list li::before { content: counter(pos) "."; width: 2em; color: var(--gold); font-weight: 700; }
+      #hud .pvp-list li span { flex: 1; font-weight: 700; }
+      #hud .pvp-list li.mine { box-shadow: 0 0 0 2px var(--gold); }
+      #hud .friend-input { flex: 1; min-width: 0; font: 700 18px var(--font); letter-spacing: .12em; text-transform: uppercase; padding: 10px 12px; border-radius: 12px; border: 0; background: var(--inset); color: #fff4e0; box-shadow: inset 0 3px 0 rgba(8,3,18,.55); }
+      #hud .friend-code { font-size: 1.3em; letter-spacing: .15em; color: var(--gold); }
+      #hud .pvp-me .info span { display: block; }
+      #hud .pvp-me .info span b, #hud .card .info span b { display: inline; }
       #hud .region-title { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 56px); text-align: center; font: 700 22px var(--font); color: #fff4e0; text-shadow: 0 2px 0 var(--ink), 0 0 12px rgba(0,0,0,.8); pointer-events: none; }
       #hud .army-label { margin: 8px 2px 4px; font: 600 13px var(--font); color: var(--soft); }
       #hud .army-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
@@ -312,7 +321,7 @@
       #hud a { color: var(--gold); font-weight: 700; }
       #hud .title-menu .version { font-size: 12px; color: #cfc3ee; opacity: 1; }
 </style>
-  <script type="module" crossorigin src="./index-wvany42s.js"></script></head>
+  <script type="module" crossorigin src="./index-zbck0p4b.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
