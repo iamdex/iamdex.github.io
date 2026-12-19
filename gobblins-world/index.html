@@ -182,6 +182,15 @@
       /* What goes into battle (Gobblins, spells, spies, zaino): a small column on the left, under the scroll. */
       #hud .top .sec { position: absolute; top: 96px; left: 0; width: auto; flex-direction: column; align-items: flex-start; gap: 5px; }
       #hud .top .sec .chip { padding: 3px 9px 3px 5px; font-size: 15px; }
+      #hud .chip.play { pointer-events: auto; cursor: pointer; color: #ffe27a; }
+      #hud .chip.play small { color: var(--text); }
+      #hud .game-card { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--inset); box-shadow: inset 0 3px 0 rgba(8,3,18,.55); }
+      #hud .game-card p { margin: 6px 0 10px; }
+      #hud .mini-top { position: absolute; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 90px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+      #hud .mini-top .chip { font-size: 18px; }
+      #hud .mini-top .chip.hot { color: #ffe27a; }
+      #hud .btn.mini-quit { position: absolute; top: calc(env(safe-area-inset-top) + 8px); right: 8px; padding: 6px 14px; font-size: 14px; }
+      #hud .big-loot { font-size: 22px; font-weight: 700; text-align: center; }
       #hud .btn.goal-btn span:empty { display: none; }
       #hud .btn.goal-btn:has(span:empty) { padding: 4px 6px 6px; border-radius: 10px; }
       #hud .btn.wide { width: 100%; flex: none; margin-top: 8px; }
@@ -344,7 +353,7 @@
       #hud a { color: var(--gold); font-weight: 700; }
       #hud .title-menu .version { font-size: 12px; color: #cfc3ee; opacity: 1; }
 </style>
-  <script type="module" crossorigin src="./index-4y78y9sg.js"></script></head>
+  <script type="module" crossorigin src="./index-6qfzm5a9.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
