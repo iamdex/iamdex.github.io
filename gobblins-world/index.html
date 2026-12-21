@@ -129,7 +129,7 @@
       #hud .intro ul { padding-left: 0; list-style: none; }
       #hud .intro li { margin: 4px 0; }
 
-      #hud .toast { position: absolute; left: 50%; top: 42%; transform: translateX(-50%); background: var(--planks) center/200px; box-shadow: inset 0 0 0 999px rgba(36,27,61,.6), 0 0 0 2px var(--gold); border-radius: 12px; padding: 10px 16px; font: 700 16px var(--font); transition: opacity .4s; max-width: 80%; text-align: center; text-shadow: 0 2px 0 var(--ink); }
+      #hud .toast { position: absolute; z-index: 40; pointer-events: none; left: 50%; top: 42%; transform: translateX(-50%); background: var(--planks) center/200px; box-shadow: inset 0 0 0 999px rgba(36,27,61,.6), 0 0 0 2px var(--gold); border-radius: 12px; padding: 10px 16px; font: 700 16px var(--font); transition: opacity .4s; max-width: 80%; text-align: center; text-shadow: 0 2px 0 var(--ink); }
       #hud .toast.out { opacity: 0; }
       #hud .end { position: absolute; inset: 0; background: rgba(8,6,14,.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: auto; text-align: center; padding: 20px; }
       #hud .end .stars { font-size: 54px; }
