@@ -411,6 +411,12 @@
       #hud .chip.missions { pointer-events: auto; cursor: pointer; position: relative; color: #ffd98a; }
       #hud .chip.missions.hot { box-shadow: 0 0 0 2px #ff5a3c, 0 0 12px rgba(255,90,60,.5); animation: wiggle .8s ease-in-out 2; }
       #hud .chip .dot { position: absolute; top: -5px; right: -5px; width: 12px; height: 12px; border-radius: 50%; background: #ff5a3c; border: 2px solid #3a0d06; }
+      #hud .card.land img { width: 64px; height: 64px; object-fit: contain; flex: none; }
+      #hud .card.land .info small { display: block; }
+      #hud .card.land .state { color: #ffcf7a; margin-top: 4px; }
+      #hud .card.land.here { box-shadow: 0 0 0 1px rgba(255,207,122,.45), 0 0 14px rgba(255,179,71,.2); }
+      #hud .card.land.locked img { filter: grayscale(.85) brightness(.55); }
+      #hud .card.land.locked .state { color: #9d8fc4; }
       #hud .card.mission .what { display: block; font-size: 15px; line-height: 1.25; color: var(--text); }
       #hud .card.mission .what b { display: inline; font-size: inherit; color: #ffd36b; }
       #hud .card.mission .prog { display: block; height: 9px; margin: 6px 0 4px; border-radius: 5px; background: #120e1a; overflow: hidden; box-shadow: inset 0 2px 3px rgba(0,0,0,.7); }
@@ -419,7 +425,7 @@
       #hud .card.mission.got { opacity: .7; }
       #hud .card.mission.chest { box-shadow: 0 0 0 1px rgba(241,198,255,.35), 0 0 14px rgba(195,155,255,.25); }
 </style>
-  <script type="module" crossorigin src="./index-pne1yg6b.js"></script></head>
+  <script type="module" crossorigin src="./index-s2j6pgp6.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
