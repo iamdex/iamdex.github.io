@@ -377,8 +377,34 @@
       #hud .btn.btn:disabled img, #hud .btn.btn:disabled svg, #hud .btn.btn.go.off img { filter: grayscale(.6); opacity: .8; }
       #hud a { color: var(--gold); font-weight: 700; }
       #hud .title-menu .version { font-size: 12px; color: #cfc3ee; opacity: 1; }
+      /* Right column under the gear: gems and spies. */
+      #hud .top .side { position: absolute; top: 96px; right: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+      #hud .top .side .chip { padding: 3px 9px 3px 5px; font-size: 15px; }
+      /* The dock: round carved-stone medallions with a small plaque for the name; Mondo bigger and lit. */
+      #hud .actions.dock { left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 22px); align-items: flex-end; pointer-events: none; }
+      #hud .actions.dock .grp { display: flex; gap: 14px; align-items: flex-end; }
+      #hud .btn.med { pointer-events: auto; flex: none; width: 72px; height: 72px; padding: 0; gap: 0; justify-content: center; border-radius: 50%;
+        background: radial-gradient(circle at 50% 32%, #6a6090, #3a3352 58%, #221c32); border: 3px solid #17121f;
+        box-shadow: 0 0 0 2px #9b7a45, inset 0 3px 0 rgba(255,255,255,.18), inset 0 -6px 0 rgba(0,0,0,.4), 0 5px 0 rgba(0,0,0,.45), 0 0 14px rgba(195,155,255,.25); }
+      #hud .btn.med .ic { height: 44px !important; width: auto; filter: drop-shadow(0 3px 0 rgba(0,0,0,.55)); }
+      #hud .btn.med .lbl { position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 13px/1 var(--font); padding: 4px 9px 5px; border-radius: 8px;
+        background: linear-gradient(#2e2746, #17121f); border: 2px solid #9b7a45; color: var(--text); text-shadow: 0 1px 0 var(--ink); }
+      #hud .btn.med.small { width: 56px; height: 56px; margin-bottom: 0; }
+      #hud .btn.med.small .ic { height: 34px !important; }
+      #hud .btn.med.small .lbl { font-size: 11.5px; padding: 3px 7px 4px; color: #ffe27a; }
+      #hud .btn.med.small.off .lbl { color: var(--soft); }
+      #hud .btn.med.off .ic { filter: grayscale(.7) brightness(.75); }
+      #hud .btn.med.go { width: 84px; height: 84px; background: radial-gradient(circle at 50% 30%, #ffe08a, #e0922a 55%, #8a4a0c); border-color: #3c1f06;
+        box-shadow: 0 0 0 2px #ffcf7a, inset 0 3px 0 rgba(255,245,200,.6), inset 0 -6px 0 rgba(0,0,0,.3), 0 5px 0 rgba(0,0,0,.45), 0 0 20px rgba(242,165,65,.6); animation: glowgo 2.6s ease-in-out infinite; }
+      #hud .btn.med.go .ic { height: 56px !important; }
+      #hud .btn.med.go .lbl { border-color: #ffcf7a; color: #ffe27a; font-size: 14px; }
+      #hud .btn.med.go.off { animation: none; filter: grayscale(.85) brightness(.7); }
+      #hud .btn.med .badge { top: -4px; right: -4px; }
+      #hud .btn.med[hidden] { display: none; }
+      @keyframes glowgo { 50% { box-shadow: 0 0 0 2px #ffcf7a, inset 0 3px 0 rgba(255,245,200,.6), inset 0 -6px 0 rgba(0,0,0,.3), 0 5px 0 rgba(0,0,0,.45), 0 0 30px rgba(242,165,65,.85); } }
+      #hud .chip.scout { bottom: calc(env(safe-area-inset-bottom) + 132px); }
 </style>
-  <script type="module" crossorigin src="./index-ttdrp0f3.js"></script></head>
+  <script type="module" crossorigin src="./index-qrwvbs86.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
