@@ -407,8 +407,19 @@
       #hud .wall-info { pointer-events: none; display: flex; flex-direction: column; justify-content: center; padding: 6px 12px; border-radius: 10px; background: linear-gradient(#2a2440, #1d182c); border: 2px solid #3f3659; font: 700 16px var(--font); }
       #hud .wall-info small { font: 600 12.5px var(--font); color: var(--soft); }
       #hud .btn.wall-pay { flex: none; font-size: 12.5px; line-height: 1.25; padding: 6px 10px 8px; }
+      /* Missioni di oggi: the chip with a red dot when a reward waits; cards with a bar. */
+      #hud .chip.missions { pointer-events: auto; cursor: pointer; position: relative; color: #ffd98a; }
+      #hud .chip.missions.hot { box-shadow: 0 0 0 2px #ff5a3c, 0 0 12px rgba(255,90,60,.5); animation: wiggle .8s ease-in-out 2; }
+      #hud .chip .dot { position: absolute; top: -5px; right: -5px; width: 12px; height: 12px; border-radius: 50%; background: #ff5a3c; border: 2px solid #3a0d06; }
+      #hud .card.mission .what { display: block; font-size: 15px; line-height: 1.25; color: var(--text); }
+      #hud .card.mission .what b { display: inline; font-size: inherit; color: #ffd36b; }
+      #hud .card.mission .prog { display: block; height: 9px; margin: 6px 0 4px; border-radius: 5px; background: #120e1a; overflow: hidden; box-shadow: inset 0 2px 3px rgba(0,0,0,.7); }
+      #hud .card.mission .prog i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #8f6bff, #c39bff); }
+      #hud .card.mission.done .prog i, #hud .card.mission.got .prog i { background: linear-gradient(90deg, #4fa836, #9be07a); }
+      #hud .card.mission.got { opacity: .7; }
+      #hud .card.mission.chest { box-shadow: 0 0 0 1px rgba(241,198,255,.35), 0 0 14px rgba(195,155,255,.25); }
 </style>
-  <script type="module" crossorigin src="./index-87q96dsr.js"></script></head>
+  <script type="module" crossorigin src="./index-pne1yg6b.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
