@@ -134,6 +134,34 @@
       #hud ul.away { list-style: none; margin: 4px 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
       #hud ul.away li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; background: rgba(0,0,0,.22); font-size: 15px; }
       #hud ul.away li img { height: 1.9em; width: 1.9em; object-fit: contain; flex: none; }
+      #hud .banner { display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.9em; flex: none; background: var(--c); clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); }
+      #hud .banner .ic { height: .8em !important; filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)); }
+      #hud .banner-preview { display: flex; justify-content: center; margin: 4px 0 6px; }
+      #hud .swatches { gap: 5px; margin-top: 4px; flex-wrap: nowrap; }
+      #hud .row.swatches .btn.swatch { flex: 0 0 36px; min-width: 36px; width: 36px; height: 36px; padding: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+      #hud .row.gifts .btn.gift { flex: 0 0 52px; }
+      #hud .swatches button.swatch.on { outline: 3px solid var(--gold); outline-offset: 1px; }
+      #hud .card.guild .banner { font-size: 1.6em; }
+      #hud .card.guild.mine { border-color: var(--gold); }
+      #hud .guild-chat { max-height: 38vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 12px; background: rgba(0,0,0,.25); }
+      #hud .guild-chat .msg { font: 600 14px/1.35 var(--font); color: var(--soft); padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.05); }
+      #hud .guild-chat .msg b { color: var(--text); }
+      #hud .guild-chat .msg small { opacity: .6; font-size: 11px; }
+      #hud .guild-chat .msg span { display: block; color: var(--text); overflow-wrap: anywhere; }
+      #hud .guild-chat .msg.me { background: rgba(122,63,209,.22); align-self: flex-end; max-width: 88%; }
+      #hud .guild-chat .msg.sys { background: none; text-align: center; font-size: 12.5px; }
+      #hud .guild-chat .msg.sys span { color: var(--soft); }
+      #hud .guild-chat .msg.ask { border: 2px solid #5b4a86; background: rgba(46,39,70,.8); }
+      #hud .guild-chat .msg.ask .prog { display: block; height: 8px; margin: 6px 0 2px; border-radius: 4px; background: rgba(0,0,0,.4); overflow: hidden; }
+      #hud .guild-chat .msg.ask .prog i { display: block; height: 100%; background: linear-gradient(90deg, #6fcf5a, #a6ee7a); }
+      #hud .gifts { gap: 6px; margin-top: 6px; }
+      #hud .gifts button.gift { position: relative; min-width: 48px; width: 48px; height: 48px; padding: 2px; }
+      #hud .gifts button.gift img { height: 38px; }
+      #hud .gifts button.gift .count { position: absolute; right: 2px; bottom: 0; font: 700 12px var(--font); font-style: normal; color: #fff; text-shadow: 0 1px 0 #000; }
+      #hud .card.fresh { border-color: #c0392b; }
+      #hud .card .new { font-style: normal; font: 700 11px var(--font); color: #fff; background: #c0392b; border-radius: 6px; padding: 1px 6px; margin-left: 4px; vertical-align: middle; }
+      #hud .card .avenged { color: var(--gold); font: 700 13px var(--font); }
+      #hud .pvp-list li button.small { margin-left: 8px; padding: 4px 8px; min-height: 0; font-size: 12px; }
       #hud .end { position: absolute; inset: 0; background: rgba(8,6,14,.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: auto; text-align: center; padding: 20px; }
       #hud .end .stars { font-size: 54px; }
       #hud .end h2 { margin: 0; font: 700 28px var(--font); text-shadow: 0 2px 0 var(--ink); }
@@ -430,7 +458,7 @@
       #hud .card.mission.got { opacity: .7; }
       #hud .card.mission.chest { box-shadow: 0 0 0 1px rgba(241,198,255,.35), 0 0 14px rgba(195,155,255,.25); }
 </style>
-  <script type="module" crossorigin src="./index-ar9ynt4b.js"></script></head>
+  <script type="module" crossorigin src="./index-m8c9xr7b.js"></script></head>
   <body>
     <div id="splash"><img src="./keyart-arzx6vy0.webp" alt="" /><div class="load"><div class="fill"></div></div></div>
     <div id="game"></div>
